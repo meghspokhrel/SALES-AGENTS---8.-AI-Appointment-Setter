@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Appointment Setter Agent | OrionPulse Workforce</title>
+    <meta name="description" content="Autonomous AI Appointment Setter Agent powered by OrionPulse AI Workforce Operating System. Real-time calendar coordination, double-friction qualification, and automated CRM meeting booking.">
+    <meta name="keywords" content="AI Appointment Setter, OrionPulse, Calendar Automation, Lead Qualification, Sales Pipeline, Revenue Operations, AI Workforce">
+    <meta name="author" content="OrionPulse Technologies OPC Private Limited">
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI Appointment Setter Agent | OrionPulse Workforce">
+    <meta property="og:description" content="Autonomous digital SDR that qualifies inbound/outbound prospects, handles scheduling friction, and books high-intent meetings directly onto calendars.">
+    
+    <!-- Typography: Inter via Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           ORIONPULSE LUXURY DESIGN SYSTEM
+           ========================================================================== */
+        :root {
+            --bg-base: #0A0B0E;
+            --bg-surface: #12141A;
+            --bg-surface-elevated: #1A1D26;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(0, 71, 255, 0.4);
+            
+            --accent-primary: #0047FF;
+            --accent-glow: rgba(0, 71, 255, 0.25);
+            --accent-success: #10B981;
+            --accent-warning: #F59E0B;
+            --accent-danger: #EF4444;
+
+            --text-primary: #FFFFFF;
+            --text-secondary: #8A92A6;
+            --text-muted: #525866;
+
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top System Status Bar */
+        .system-status-bar {
+            background-color: #050608;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-success);
+            box-shadow: 0 0 8px var(--accent-success);
+        }
+
+        .status-dot.pulsing {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* App Container */
+        .app-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Header Navigation */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-logo-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--accent-primary), #3B82F6);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Mode Switcher */
+        .mode-tag {
+            background: rgba(0, 71, 255, 0.1);
+            border: 1px solid var(--border-active);
+            color: #60A5FA;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Progressive Onboarding Flow */
+        .onboarding-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            max-width: 800px;
+            margin: 40px auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .onboarding-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .onboarding-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition-fast);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--text-primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition-fast);
+        }
+
+        .btn-primary:hover {
+            background: #003AD6;
+            box-shadow: 0 4px 16px var(--accent-glow);
+        }
+
+        /* Main Workspace Grid */
+        .workspace {
+            display: grid;
+            grid-template-columns: 320px 1fr 360px;
+            gap: 20px;
+        }
+
+        @media (max-width: 1200px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 12px;
+        }
+
+        .panel-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        /* Conversation Workspace */
+        .chat-box {
+            display: flex;
+            flex-direction: column;
+            height: 520px;
+            justify-content: space-between;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 8px;
+        }
+
+        .message-bubble {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .message-user {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            align-self: flex-end;
+            color: var(--text-primary);
+        }
+
+        .message-agent {
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-active);
+            align-self: flex-start;
+            color: var(--text-primary);
+        }
+
+        .reasoning-box {
+            background: rgba(0, 71, 255, 0.05);
+            border-left: 2px solid var(--accent-primary);
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+
+        /* BANT & Intent Scores */
+        .score-card {
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .score-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        /* Categorized Intelligence Badges */
+        .intel-badge {
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .intel-fact { background: rgba(16, 185, 129, 0.2); color: #34D399; }
+        .intel-evidence { background: rgba(59, 130, 246, 0.2); color: #60A5FA; }
+        .intel-assumption { background: rgba(245, 158, 11, 0.2); color: #FBBF24; }
+        .intel-unknown { background: rgba(239, 68, 68, 0.2); color: #F87171; }
+
+        /* Scheduling Quick Matrix */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .matrix-btn {
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            cursor: pointer;
+            text-align: left;
+            transition: var(--transition-fast);
+        }
+
+        .matrix-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        /* Human Control Switch */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 36px;
+            height: 20px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            transition: .4s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 12px;
+            width: 12px;
+            left: 3px;
+            bottom: 3px;
+            background-color: var(--text-secondary);
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent-primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(16px);
+            background-color: white;
+        }
+
+        /* How It Works Section */
+        .how-it-works-section {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-top: 24px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .steps-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .steps-grid { grid-template-columns: 1fr; }
+        }
+
+        .step-card {
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .step-number {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .step-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .step-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Ecosystem Handoff Network */
+        .network-grid {
+            display: grid;
+            grid-template-columns: repeat( auto-fit, minmax(200px, 1fr) );
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .agent-node {
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .agent-node.current {
+            border-color: var(--accent-primary);
+            background: rgba(0, 71, 255, 0.05);
+        }
+
+        /* Code View / Schema Handoff Preview */
+        .code-block {
+            background: #050608;
+            border: 1px solid var(--border-subtle);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #60A5FA;
+            overflow-x: auto;
+            max-height: 150px;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- Top System Status Bar -->
+    <div class="system-status-bar">
+        <div class="status-badge">
+            <span class="status-dot pulsing"></span>
+            <span>Central Dashboard: CONNECTED</span>
+        </div>
+        <div>Agent Node: ACTIVE | Orchestrator ID: OP-SETTER-4019</div>
+        <div class="mode-tag">DEMO MODE — SIMULATED INTELLIGENCE</div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="brand-logo">
+                <div class="brand-logo-icon">OP</div>
+                <span>OrionPulse <span style="font-weight: 400; color: var(--text-secondary);">Workforce</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a class="nav-link active" onclick="switchTab('workspace')">Agent Workspace</a></li>
+                <li><a class="nav-link" onclick="switchTab('how-it-works')">How It Works</a></li>
+                <li><a class="nav-link" onclick="switchTab('network')">Agent Network</a></li>
+            </ul>
+        </header>
+
+        <!-- Progressive Onboarding Flow (Initial State) -->
+        <section id="onboarding-view" class="onboarding-card">
+            <h2 class="onboarding-title">Initialize AI Appointment Setter Agent</h2>
+            <p class="onboarding-subtitle">Configure calendar integration rules, qualification parameters, and SDR routing logic.</p>
+            
+            <form id="onboarding-form" onsubmit="handleOnboarding(event)">
+                <div class="form-group">
+                    <label class="form-label">Business Name & Booking Offer</label>
+                    <input type="text" class="form-input" id="input-product" value="OrionPulse Enterprise Demo (30-Min Strategy Call)" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Ideal Customer Profile (ICP) & Mandatory Qualification Criteria</label>
+                    <input type="text" class="form-input" id="input-icp" value="B2B Founders & VP Revenue | Min Revenue: $1M ARR | Team Size: >10" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Primary Campaign Goal</label>
+                    <select class="form-select" id="input-objective">
+                        <option value="inbound-demo">Inbound High-Intent Demo Booking</option>
+                        <option value="outbound-friction">Outbound Friction Reduction & Time Slot Pitching</option>
+                        <option value="reschedule">No-Show & Reschedule Recovery Engine</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Calendar Sync & Scheduling Constraints</label>
+                    <textarea class="form-textarea" id="input-objections" rows="2">Google Calendar / Calendly Synced | Timezone Auto-Detect: Active | Buffer: 15 mins | Lead Time: 24 hrs</textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">Launch Appointment Setter Workspace →</button>
+            </form>
+        </section>
+
+        <!-- Main Workspace (Hidden by default until onboarding complete) -->
+        <main id="workspace-view" class="workspace hidden">
+            
+            <!-- Left Panel: Context & BANT / Slot Intent Scoring -->
+            <aside class="panel">
+                <div class="panel-header">
+                    <span class="panel-title">Prospect & Meeting Intent</span>
+                    <span class="intel-badge intel-evidence">Syncing</span>
+         
